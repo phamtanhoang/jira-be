@@ -86,10 +86,16 @@ export function sanitizeObject(
  * If truncated, appends a marker.
  */
 export function truncateValue(
+  value: Record<string, unknown>,
+  maxBytes: number,
+): Record<string, unknown> | string;
+export function truncateValue(value: null, maxBytes: number): null;
+export function truncateValue(value: undefined, maxBytes: number): undefined;
+export function truncateValue(
   value: Record<string, unknown> | null | undefined,
   maxBytes: number,
-): Record<string, unknown> | string | null {
-  if (value === null || value === undefined) return null;
+): Record<string, unknown> | string | null | undefined {
+  if (value === null || value === undefined) return value;
 
   const json = JSON.stringify(value);
   const byteLength = Buffer.byteLength(json, 'utf8');
