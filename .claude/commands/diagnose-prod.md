@@ -9,7 +9,7 @@ When prod is misbehaving (500s, hangs, login broken), don't guess. Follow this t
 ## 1. Health endpoint
 
 ```bash
-curl -i https://api.jira.3hteam.io.vn/health
+curl -i https://api.jira.phamtanhoang.io.vn/health
 ```
 
 Expected:

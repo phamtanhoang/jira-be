@@ -139,7 +139,7 @@ jobs:
           echo "Waiting for BE to be ready..."
           sleep 15
           for i in 1 2 3 4 5 6; do
-            if curl -sf https://api.jira.3hteam.io.vn/health > /dev/null; then
+            if curl -sf https://api.jira.phamtanhoang.io.vn/health > /dev/null; then
               echo "✅ Health check passed (attempt $i)"
               exit 0
             fi

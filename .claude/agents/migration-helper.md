@@ -71,7 +71,7 @@ DEPLOY ORDER (don't skip step 4):
 4. LOCAL: npx prisma migrate deploy AGAINST PROD DB    # ← critical, before container restart
    ↑ Use DIRECT URL (not pooled). Toggle off "Connection pooling" in Neon dialog.
 5. Wait for CI deploy to finish (5 min).
-6. Verify: curl https://api.jira.3hteam.io.vn/health
+6. Verify: curl https://api.jira.phamtanhoang.io.vn/health
 ```
 
 ## Output template

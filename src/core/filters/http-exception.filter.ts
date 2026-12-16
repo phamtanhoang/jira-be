@@ -102,11 +102,20 @@ export class AllExceptionsFilter implements ExceptionFilter {
       const errorStack =
         exception instanceof Error ? exception.stack : undefined;
 
+      // Extract traceId from request (set by RequestLoggingInterceptor)
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
+      const traceId = (request as any).traceId ?? null;
+
       let sentryEventId: string | undefined;
       if (status >= 500) {
         sentryEventId = this.sentryService.captureException(exception, {
           user: user ? { id: user.id, email: user.email } : undefined,
-          extra: { url, method: request.method, statusCode: status },
+          extra: {
+            url,
+            method: request.method,
+            statusCode: status,
+            traceId, // Include traceId in Sentry context
+          },
         });
       }
 
@@ -131,6 +140,8 @@ export class AllExceptionsFilter implements ExceptionFilter {
         errorMessage,
         errorStack: errorStack ?? null,
         sentryEventId: sentryEventId ?? null,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+        metadata: traceId ? { traceId } : undefined,
       });
     } catch (err) {
       this.logger.error('Failed to log exception', err as Error);

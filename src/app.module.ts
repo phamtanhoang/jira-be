@@ -14,6 +14,7 @@ import {
   RequestLoggerInterceptor,
   TimezoneInterceptor,
 } from '@/core/interceptors';
+import { LoggingModule, RequestLoggingInterceptor } from '@/core/logging';
 import { SentryService } from '@/core/services/sentry.service';
 import { AdminAuditModule } from '@/modules/admin-audit/admin-audit.module';
 import { AttachmentsModule } from '@/modules/attachments/attachments.module';
@@ -59,6 +60,7 @@ import { WorkspacesModule } from '@/modules/workspaces/workspaces.module';
     ScheduleModule.forRoot(),
     AppCacheModule,
     PrismaModule,
+    LoggingModule,
     EventsModule,
     LoggingConfigModule,
     LogsModule,
@@ -97,6 +99,9 @@ import { WorkspacesModule } from '@/modules/workspaces/workspaces.module';
     { provide: APP_GUARD, useClass: JwtAuthGuard },
     { provide: APP_GUARD, useClass: RolesGuard },
     { provide: APP_GUARD, useClass: OverridableThrottlerGuard },
+    // Production-grade request logging (trace ID, sanitization, sampling)
+    { provide: APP_INTERCEPTOR, useClass: RequestLoggingInterceptor },
+    // Legacy slow-request watchdog (kept for backwards compatibility)
     { provide: APP_INTERCEPTOR, useClass: RequestLoggerInterceptor },
     { provide: APP_INTERCEPTOR, useClass: TimezoneInterceptor },
     { provide: APP_FILTER, useClass: AllExceptionsFilter },

@@ -37,6 +37,10 @@ export const EVENTS = {
   // Errors — 5xx + uncaught. Every occurrence logged (low volume).
   ERROR_5XX: 'error.5xx',
   ERROR_UNCAUGHT: 'error.uncaught',
+
+  // HTTP request/response — production-grade logging with trace ID.
+  HTTP_REQUEST_SUCCESS: 'http.request.success',
+  HTTP_REQUEST_ERROR: 'http.request.error',
 } as const;
 
 export type EventName = (typeof EVENTS)[keyof typeof EVENTS];

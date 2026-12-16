@@ -71,7 +71,7 @@ gh run watch
 
 ```powershell
 # Health (no DB query — just process aliveness)
-curl.exe https://api.jira.3hteam.io.vn/health
+curl.exe https://api.jira.phamtanhoang.io.vn/health
 
 # Open the app, smoke-test
 # - Sign in

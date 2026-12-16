@@ -215,7 +215,7 @@ const WELCOME_EMAIL_HTML = `<!DOCTYPE html>
           </tr>
           <tr>
             <td align="center" style="padding:24px 40px 32px;">
-              <a href="https://jira.3hteam.io.vn/dashboard" style="display:inline-block;padding:12px 28px;background:#0052cc;color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">
+              <a href="https://jira.phamtanhoang.io.vn/dashboard" style="display:inline-block;padding:12px 28px;background:#0052cc;color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">
                 Open dashboard →
               </a>
             </td>

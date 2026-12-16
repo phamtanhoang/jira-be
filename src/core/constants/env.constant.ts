@@ -82,6 +82,18 @@ export const ENV = {
   CACHE_TTL_DEFAULT: parseInt(process.env.CACHE_TTL_DEFAULT ?? '60'),
   CACHE_DISABLED: process.env.CACHE_DISABLED === '1',
 
+  // ─── Request Logging ───────────────────────────────────────────────────
+  LOG_REQUESTS_ENABLED: process.env.LOG_REQUESTS_ENABLED,
+  LOG_REQUEST_BODY: process.env.LOG_REQUEST_BODY,
+  LOG_RESPONSE_BODY: process.env.LOG_RESPONSE_BODY,
+  LOG_MAX_REQUEST_BODY_SIZE: process.env.LOG_MAX_REQUEST_BODY_SIZE,
+  LOG_MAX_RESPONSE_BODY_SIZE: process.env.LOG_MAX_RESPONSE_BODY_SIZE,
+  LOG_SAMPLING_RATE: process.env.LOG_SAMPLING_RATE,
+  LOG_ALWAYS_LOG_ERRORS: process.env.LOG_ALWAYS_LOG_ERRORS,
+  LOG_EXCLUDE_PATTERNS: process.env.LOG_EXCLUDE_PATTERNS,
+  LOG_OUTPUT_STDOUT: process.env.LOG_OUTPUT_STDOUT,
+  LOG_OUTPUT_DATABASE: process.env.LOG_OUTPUT_DATABASE,
+
   // ─── Derived flags — single place we compare NODE_ENV ─────────────────
   IS_PRODUCTION: NODE_ENV === 'production',
   IS_DEVELOPMENT: NODE_ENV === 'development',

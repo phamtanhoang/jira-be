@@ -12,7 +12,7 @@ When prod is broken, follow `.claude/commands/diagnose-prod.md` step-by-step. Th
 
 In order:
 
-1. **Health** — `curl -i https://api.jira.3hteam.io.vn/health`. Down → infra/container. Up → app-level.
+1. **Health** — `curl -i https://api.jira.phamtanhoang.io.vn/health`. Down → infra/container. Up → app-level.
 2. **Container** — `ssh + docker compose ps`. Exited/restarting? See logs.
 3. **Logs** — `docker compose logs --since 30m | grep -iE 'error|exception' | tail -100`.
 4. **Admin event log** — `/admin/logs` filter `level=ERROR, source=backend, last 30min`. Has full stack + Sentry ID.
